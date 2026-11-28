@@ -139,12 +139,14 @@ somos-access-protocol/
 
 ---
 
-## 👥 Team & Leadership
+## 👤 Founder & Technical Contributors (Solo Submission)
 
-- **Samara Medino — Founder, Product & Vision:** Psychologist, systemic therapist, organizational/administrative manager, and neurodivergent (AuDHD) entrepreneur raised in a family of visionary business builders—connecting human behavior, neuro-inclusive accessibility, and real-world hospitality/wellness operations.
-- **Diego Catharin — Software Engineer (On-Chain & Full-Stack):** Architecting the Rust/Anchor smart contracts (`programs/somos-access`), PDAs, IDL integration, and on-chain logic.
-- **José Michael — Mechatronics Engineer (IoT & Hardware):** Developing the `esp32-smartlock` firmware, solenoid/relay actuation, and hardware-to-blockchain relay pipeline.
-- **Talvanes Kauã dos Santos — Cybersecurity:** Hardening the DePIN bridge with zero-HTTP unlock architecture, 10-second MQTT TTL, and 20-signature circular Anti-Replay protection.
+- **Samara Medino — Founder, Product & Vision (Solo Submitter):** Postgraduate student, psychologist, systemic therapist, organizational/administrative manager, and neurodivergent (AuDHD) entrepreneur raised in a family of visionary business builders—connecting human behavior, neuro-inclusive accessibility, and real-world hospitality/wellness operations.
+
+### Technical Collaborators (Non-Student Contributors)
+- **José Michael — Mechatronics Engineer (IoT & Hardware):** Contributed to the `esp32-smartlock` firmware, solenoid/relay actuation, and hardware-to-blockchain relay pipeline.
+- **Talvanes Kauã dos Santos — Cybersecurity:** Contributed to hardening the DePIN bridge with zero-HTTP unlock architecture, 10-second MQTT TTL, and 20-signature circular Anti-Replay protection.
+
 
 ## 🌱 Real-World Pilot: The SOMOS Milagres Project
 
