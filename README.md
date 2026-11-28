@@ -1,14 +1,14 @@
 # SOMOS Access Protocol 🔐☀️
 
-> **Unlocking real-world spaces through Solana credentials and ESP32 smart locks, executing instant on-chain revenue splits for wellness and hospitality.**
+> **Technology to connect people, spaces, and possibilities — unlocking real-world spaces through Solana credentials and ESP32 smart locks, executing instant on-chain revenue splits for wellness and hospitality.**
 
 [![Solana Devnet](https://shields.io)](https://solscan.io)
 [![Stack](https://shields.io)]()
 
 ## 🌍 DePIN Summary
-**SOMOS Access Protocol** is a Decentralized Physical Infrastructure Network (DePIN) designed for modern hospitality, wellness retreats, and shared cultural spaces. 
+**SOMOS Access Protocol** is a Decentralized Physical Infrastructure Network (DePIN) designed to facilitate access, strengthen connections between people and spaces, and support healthier, freer, and more conscious ways of living, caring, learning, and growing.
 
-Instead of relying on physical keys, centralized front desks, or fragmented booking intermediaries, SOMOS turns a user's Solana wallet into a verifiable physical key. When a guest, patient, or member books a stay or session, an on-chain credential validates their access rights, triggers an **ESP32-powered smart lock** in real time, logs the entry, and executes **automated, instant revenue splits** between property owners, service providers, and local operators.
+Born from a neurodivergent founder’s lived experience with sensory friction and rigid check-in bureaucracies in hotels and physical venues, SOMOS turns a user's Solana wallet into a seamless, autonomous physical key. Through a single on-chain transaction (`unlock_and_split`), our Anchor smart contract verifies the user's pass, executes **atomic revenue splits** across stakeholders, and emits a cryptographic `ProofOfPresenceEvent` that triggers an **ESP32 smart lock** (and live **Digital Twin**) in real time—with zero centralized HTTP unlock routes.
 
 ---
 
@@ -16,62 +16,67 @@ Instead of relying on physical keys, centralized front desks, or fragmented book
 
 | Feature | Traditional Web2 Access Control | SOMOS Access Protocol (Solana) |
 | :--- | :--- | :--- |
-| **Access Verification** | Centralized servers prone to downtime and manual check-ins. | **Trustless & Instant:** Sub-second cryptographic signature verification on-chain. |
-| **Revenue Distribution** | Slow bank settlements (D+15 to D+30) and manual accounting. | **Atomic Revenue Splits:** Instant on-chain distribution to hosts, therapists, and operators upon booking/access. |
+| **Access & Autonomy** | Rigid front desks, manual check-ins, and centralized servers prone to downtime. | **Frictionless & Accessible:** Sub-second wallet verification unlocks doors autonomously—removing sensory and bureaucratic barriers. |
+| **Security Architecture** | Vulnerable centralized HTTP endpoints and static access codes. | **Zero HTTP Unlock Routes:** Direct on-chain `ProofOfPresenceEvent` listener + MQTT with 10s TTL & 20-signature Anti-Replay buffer on ESP32. |
+| **Revenue Distribution** | Slow bank settlements (D+15 to D+30) and manual administrative accounting. | **Atomic Revenue Splits:** Instant on-chain distribution to property hosts, therapists, and operators inside the exact unlock transaction. |
 | **Cost per Interaction** | High SaaS licensing fees + credit card/intermediary cuts (15%–30%). | **Near-Zero Fees:** Solana transactions cost ~\$0.00025, making micro-access viable. |
-| **Interoperability** | Locked inside proprietary hotel/gym software silos. | **Composable Credentials:** Passes can integrate across partner venues, events, and Solana Mobile wallets. |
-| **Auditability** | Editable private databases susceptible to tampering. | **Immutable Audit Trail:** Verifiable access and payout proofs anchored on Solana + indexed on Supabase. |
+| **Interoperability** | Locked inside proprietary hotel/venue software silos. | **Composable Passes:** Transferable/verifiable on-chain credentials (`mint_pass`, `transfer_pass`) compatible with Solana Mobile Wallet Adapter. |
 
 ---
 
 ## 🏗️ System Architecture & Flows
 
-### 1. User Access & Hardware Unlock Flow
+### 1. End-to-End On-Chain & IoT Unlock Flow
 ```mermaid
 sequenceDiagram
     autonumber
-    participant User as Guest / Member (Solana Mobile)
-    participant App as SOMOS Web/Mobile Client
+    participant User as User (Solana Mobile / PWA)
     participant Solana as Solana Program (Anchor)
-    participant DB as Supabase (Realtime & Logs)
-    participant ESP as ESP32 Smart Lock
+    participant Relay as Node/TS Relay Worker
+    participant Twin as Digital Twin (WebSocket)
+    participant ESP as ESP32 Smart Lock (MQTT)
 
-    User->>App: Connects Wallet & Requests Access
-    App->>Solana: Verifies Credential & Triggers Access Tx
-    Solana-->>App: Confirms Valid Pass + Executes Split
-    App->>DB: Logs Verified Access Event (Tx Signature)
-    DB-->>ESP: Pushes Unlock Signal (Realtime/WebSocket)
-    ESP->>ESP: Actuates Physical Relay / Lock Opens
+    User->>Solana: Signs unlock_and_split Tx
+    Solana->>Solana: Validates Pass + Executes Atomic Split
+    Solana-->>Relay: Emits ProofOfPresenceEvent (onLogs)
+    Relay-->>Twin: Broadcasts Live State via WebSocket
+    Relay->>ESP: Publishes Signed Payload via MQTT (TTL 10s)
+    ESP->>ESP: Verifies Anti-Replay Buffer (20 Hashes)
+    ESP->>ESP: Actuates Relay / Solenoid Lock for 5s
 ```
 
 ### 2. Monorepo & DePIN Architecture
 ```mermaid
 graph TD
-    subgraph Client Layer
-        A[Solana Mobile / Web App]
+    subgraph Client Layer - Vercel PWA
+        A[User Mobile View - MWA]
+        B[Admin & Live Digital Twin]
     end
 
     subgraph On-Chain Layer - Solana Devnet
-        B[Anchor Smart Contract]
-        C[Credential Validation]
-        D[Instant Revenue Split Vaults]
-        B --> C
-        B --> D
+        C[programs/somos-access]
+        D[4 Instructions: create_space, mint_pass, transfer_pass, unlock_and_split]
+        E[ProofOfPresenceEvent]
+        C --> D
+        D --> E
     end
 
-    subgraph Off-Chain & Indexing
-        E[Supabase Auth & Access Logs]
-    end
-
-    subgraph Physical IoT Layer
-        F[ESP32 Microcontroller]
-        G[Smart Lock Actuator]
+    subgraph Bridge & Cybersecurity Layer
+        F[services/relay-worker]
+        G[onLogs Listener + WS + MQTT TTL 10s]
         F --> G
     end
 
-    A -->|Signs Tx| B
-    B -->|Emits Event| E
-    E -->|Triggers Command| F
+    subgraph Physical IoT Layer
+        H[firmware/esp32-smartlock]
+        I[20-Sig Anti-Replay + 5s Solenoid Pulse]
+        H --> I
+    end
+
+    A -->|Signs Tx| C
+    E -->|Event Stream| F
+    G -->|WebSocket| B
+    G -->|MQTT| H
 ```
 
 ---
@@ -79,12 +84,17 @@ graph TD
 ## 📂 Monorepo Structure
 ```text
 somos-access-protocol/
-├── programs/              # Solana Anchor smart contracts (Rust)
-│   └── somos-access/      # Credential check & revenue split logic
-├── app/                   # Frontend / Solana Mobile compatible client
-├── firmware/              # ESP32 C++/Arduino smart lock controller
-├── supabase/              # Database schema, edge functions & realtime triggers
-└── docs/                  # Pitch script & hackathon submission materials
+├── programs/
+│   └── somos-access/          # Rust/Anchor smart contract (PDAs, 4 instructions, ProofOfPresenceEvent)
+├── packages/
+│   └── shared-idl/            # Shared Anchor IDL & TypeScript types
+├── apps/
+│   └── somos-app/             # React + Vite + Tailwind PWA (Solana Mobile MWA + Live Digital Twin)
+├── services/
+│   └── relay-worker/          # Node/TS onLogs listener, WebSocket server & MQTT publisher (TTL 10s)
+├── firmware/
+│   └── esp32-smartlock/       # C++ ESP32 firmware (Wi-Fi, MQTT, 20-hash Anti-Replay buffer, 5s relay pulse)
+└── docs/                      # Timed pitch script & hackathon/accelerator submission docs
 ```
 
 ---
@@ -99,7 +109,7 @@ somos-access-protocol/
    ```bash
    anchor build
    ```
-3. **Run the test suite on localnet/devnet:**
+3. **Run the test suite:**
    ```bash
    anchor test
    ```
@@ -109,10 +119,16 @@ somos-access-protocol/
 ## 🔗 On-Chain Deployment Proofs (Solana Devnet)
 
 * **Program ID:** `[INSERT_DEVNET_PROGRAM_ID]`
-* **Credential Verification & Unlock Tx:** `[INSERT_SOLSCAN_TX_LINKS]`
-* **Automated Revenue Split Tx:** `[INSERT_SOLSCAN_TX_LINKS]`
+* **Space Creation & Pass Mint Tx:** `[INSERT_SOLSCAN_TX_LINKS]`
+* **Unlock & Instant Revenue Split Tx (`ProofOfPresenceEvent`):** `[INSERT_SOLSCAN_TX_LINKS]`
 
 ---
 
+## 👥 Team & Leadership
+* **Samara Medino — Founder, Product & Vision:** Psychologist, systemic therapist, organizational/administrative manager, and neurodivergent autistic and  (AuDHD) entrepreneur raised in a family of visionary business builders—connecting human behavior, neuro-inclusive accessibility, and real-world hospitality/wellness operations.
+* **Diego Catharin — Software Engineer (On-Chain & Full-Stack):** Architecting the Rust/Anchor smart contracts (`programs/somos-access`), PDAs, IDL integration, and on-chain logic.
+* **José Michael — Mechatronics Engineer (IoT & Hardware):** Developing the `esp32-smartlock` firmware, solenoid/relay actuation, and hardware-to-blockchain relay pipeline.
+* **Talvanes Kauã dos Santos — Cybersecurity:** Hardening the DePIN bridge with zero-HTTP unlock architecture, 10-second MQTT TTL, and 20-signature circular Anti-Replay protection.
+
 ## 🌱 Real-World Pilot: SOMOS Milagres
-Built to power the **SOMOS Milagres** ecosystem in Alagoas, Brazil—integrating boutique hospitality, integrative health/wellness clinics, and local cultural experiences under a single seamless physical access and fair-revenue protocol.
+Built to power the **SOMOS Milagres** ecosystem in Alagoas, Brazil—connecting people, spaces, and possibilities across hospitality, integrative health, and cultural experiences.
