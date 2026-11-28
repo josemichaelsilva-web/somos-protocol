@@ -1,13 +1,14 @@
 # 🎤 Pitch Script — SOMOS Access Protocol (180 Seconds)
 
 **Target Duration:** 3:00 (180 seconds)  
+**Language:** Spoken in Portuguese (PT-BR) with English Subtitles  
 **Tone:** Authentic, clear, human-centered, technically sharp.
 
 ---
 
 ### [0:00 – 0:30] The Pain (30s)
 
-"As an autistic and ADHD founder, arriving at a hotel or wellness space after a long trip used to mean overwhelming check-in lines, sensory friction, and locked doors waiting on manual front desks. True accessibility and autonomy in physical spaces are still missing.
+"As a neurodivergent founder, arriving at a hotel or wellness space after a long trip used to mean exhausting check-in bureaucracies, high sensory load, and locked doors waiting on manual front desks. True accessibility and autonomy in physical spaces are still missing.
 
 At the same time, behind the scenes, local hosts and wellness practitioners wait weeks for payouts while losing up to 30% to centralized intermediaries. Physical access and revenue in hospitality and wellness are still inaccessible, slow, and stuck in Web2."
 
@@ -39,12 +40,12 @@ Protected by a 20-signature Anti-Replay buffer, the physical lock actuates for 5
 
 ---
 
-### [2:20 – 3:00] Real-World Pilot (SOMOS Milagres) & Team (40s)
+### [2:20 – 3:00] Real-World Pilot (SOMOS Milagres) & Solo Leadership (40s)
 
 "This is more than a hackathon prototype. **SOMOS Access Protocol** is being developed for a planned pilot at **SOMOS Milagres**, an ecosystem in Alagoas, Brazil, connecting hospitality, integrative health, and conscious living.
 
 The pilot will allow us to explore and validate the solution in a real-world environment, creating a foundation for future improvements and potential expansion to other spaces and communities.
 
-Our multidisciplinary team combines female strategic leadership in psychology, systemic therapy, and organizational management with software engineering, mechatronics, and cybersecurity.
+As the solo founder and submitter, I combine female strategic leadership in psychology, systemic therapy, and organizational management with technical collaboration from José Michael in mechatronics engineering, Solana, and IoT, and Talvanes Kauã dos Santos in cybersecurity.
 
-We are **SOMOS Access Protocol**. SOMOS is a vision of the future that begins with an idea, grows stronger through connections, and becomes real when the right people come together to build it. Thank you."
+This is **SOMOS Access Protocol**—a vision of the future that begins with an idea, grows stronger through connections, and becomes real when the right people come together to build it. Thank you."
