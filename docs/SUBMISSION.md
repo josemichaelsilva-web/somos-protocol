@@ -40,15 +40,15 @@ The pilot is intended to explore the integration of digital access, hospitality,
 
 It will serve as an initial testing and validation phase, helping us evaluate the solution, identify opportunities for improvement, and establish a foundation for potential expansion to other venues and communities.
 
-### 👩‍💼 Founder Story & Accelerator Readiness
+### 👩‍💼 Founder Story & Accelerator Readiness (Solo Submission)
 
-**SOMOS Access Protocol** is founded and led by **Samara Medino**—a psychologist, systemic therapist, organizational/administrative manager, and autistic & ADHD (AuDHD) female entrepreneur raised in a family of visionary business builders.
+**SOMOS Access Protocol** is founded, led, and submitted solo by **Samara Medino**—a postgraduate student, psychologist, systemic therapist, organizational/administrative manager, and autistic & ADHD (AuDHD) female entrepreneur raised in a family of visionary business builders.
 
 Navigating hotels and public spaces as a neurodivergent person meant experiencing firsthand how rigid check-in bureaucracies and sensory barriers limit human autonomy. Over the years, Samara transformed her neurodivergence—pattern recognition, hyperfocus, and systemic empathy—into her core strategic leadership strength.
 
-Together with **Diego Catharin** (Software Engineering), **José Michael** (Mechatronics Engineering), and **Talvanes Kauã dos Santos** (Cybersecurity), our team combines human-centered organizational governance with full-stack Solana, IoT, and security engineering.
+With technical collaboration from **José Michael** (Mechatronics Engineering) and **Talvanes Kauã dos Santos** (Cybersecurity) as external non-student contributors, the project combines human-centered organizational governance with full-stack Solana, IoT, and security engineering.
 
-**We are actively applying for the accelerator program** to audit our smart contracts, scale our ESP32 hardware kit, and prepare the planned pilot at **SOMOS Milagres**. Our goal is to validate the solution in a real-world environment and, subject to further development and deployment readiness, onboard our first venue and practitioners on Solana Mainnet.
+**I am actively applying for the accelerator program** to audit our smart contracts, scale our ESP32 hardware kit, and prepare the planned pilot at **SOMOS Milagres**. My goal is to validate the solution in a real-world environment and, subject to further development and deployment readiness, onboard our first venue and practitioners on Solana Mainnet.
 
 ---
 
@@ -76,4 +76,4 @@ Together with **Diego Catharin** (Software Engineering), **José Michael** (Mech
 - [ ] 3-minute Demo & Pitch Video uploaded (unlisted YouTube / Loom / MP4) showing wallet unlock + Digital Twin + ESP32 solenoid actuation + Solscan proof
 - [ ] Selected Bounties checked: **Overall**, **Solana Mobile** *(+ any additional sponsor track confirmed on platform)*
 - [ ] Accelerator / Incubation interest marked **"Yes"** on the submission form
-- [ ] All 4 team members (**Samara Medino, Diego Catharin, José Michael, Talvanes Kauã dos Santos**) linked on the platform
+- [ ] Solo submission confirmed under **Samara Medino's** verified student account (with external technical collaborators credited in GitHub)
