@@ -1,14 +1,18 @@
 # SOMOS Access Protocol 🔐☀️
 
-> **Technology to connect people, spaces, and possibilities — unlocking real-world spaces through Solana credentials and ESP32 smart locks, executing instant on-chain revenue splits for wellness and hospitality.**
+> **Technology to connect people, spaces, and possibilities — unlocking real-world spaces through Solana credentials and ESP32 smart locks, executing instant on-chain revenue splits for wellness, hospitality, and real-world assets (RWA).**
 
 [![Solana Devnet](https://shields.io)](https://solscan.io)
-[![Stack](https://shields.io)]()
+[![Stack](https://shields.io)](#)
+
+**🌐 Live PWA & Digital Twin:** `[INSERT_VERCEL_LINK]` | **🎥 3-Min Demo & Pitch:** `[INSERT_VIDEO_LINK]`
+
+---
 
 ## 🌍 DePIN Summary
 **SOMOS Access Protocol** is a Decentralized Physical Infrastructure Network (DePIN) designed to facilitate access, strengthen connections between people and spaces, and support healthier, freer, and more conscious ways of living, caring, learning, and growing.
 
-Born from a neurodivergent founder’s lived experience with sensory friction and rigid check-in bureaucracies in hotels and physical venues, SOMOS turns a user's Solana wallet into a seamless, autonomous physical key. Through a single on-chain transaction (`unlock_and_split`), our Anchor smart contract verifies the user's pass, executes **atomic revenue splits** across stakeholders, and emits a cryptographic `ProofOfPresenceEvent` that triggers an **ESP32 smart lock** (and live **Digital Twin**) in real time—with zero centralized HTTP unlock routes.
+Born from a neurodivergent founder’s lived experience with sensory friction and rigid check-in bureaucracies in hotels and physical venues, SOMOS turns a user's Solana wallet into a seamless, autonomous physical key. Through a single on-chain transaction (`unlock_and_split`), our Anchor smart contract verifies the user's pass, executes **atomic revenue splits** across property stakeholders (hosts, therapists, operators, and RWA fractional investors), and emits a cryptographic `ProofOfPresenceEvent` that triggers an **ESP32 smart lock** (and live **Digital Twin**) in real time—with zero centralized HTTP unlock routes.
 
 ---
 
@@ -17,9 +21,9 @@ Born from a neurodivergent founder’s lived experience with sensory friction an
 | Feature | Traditional Web2 Access Control | SOMOS Access Protocol (Solana) |
 | :--- | :--- | :--- |
 | **Access & Autonomy** | Rigid front desks, manual check-ins, and centralized servers prone to downtime. | **Frictionless & Accessible:** Sub-second wallet verification unlocks doors autonomously—removing sensory and bureaucratic barriers. |
-| **Security Architecture** | Vulnerable centralized HTTP endpoints and static access codes. | **Zero HTTP Unlock Routes:** Direct on-chain `ProofOfPresenceEvent` listener + MQTT with 10s TTL & 20-signature Anti-Replay buffer on ESP32. |
-| **Revenue Distribution** | Slow bank settlements (D+15 to D+30) and manual administrative accounting. | **Atomic Revenue Splits:** Instant on-chain distribution to property hosts, therapists, and operators inside the exact unlock transaction. |
-| **Cost per Interaction** | High SaaS licensing fees + credit card/intermediary cuts (15%–30%). | **Near-Zero Fees:** Solana transactions cost ~\$0.00025, making micro-access viable. |
+| **Security & Resilience** | Vulnerable centralized HTTP endpoints and static access codes. | **Zero HTTP Unlock Routes:** Direct on-chain `ProofOfPresenceEvent` listener + MQTT with 10s TTL, 20-signature Anti-Replay buffer, and hardware battery fail-safe on ESP32. |
+| **Revenue & RWA Splits** | Slow bank settlements (D+15 to D+30) and opaque hotel pool accounting. | **Atomic Revenue Splits:** Instant, auditable on-chain distribution to property hosts, therapists, and fractional RWA shareholders inside the exact unlock transaction. |
+| **Cost per Interaction** | High SaaS licensing fees + credit card/OTA intermediary cuts (15%–30%). | **Near-Zero Fees:** Solana transactions cost ~\$0.00025, making micro-access (day passes, wellness rooms) economically viable. |
 | **Interoperability** | Locked inside proprietary hotel/venue software silos. | **Composable Passes:** Transferable/verifiable on-chain credentials (`mint_pass`, `transfer_pass`) compatible with Solana Mobile Wallet Adapter. |
 
 ---
@@ -69,7 +73,7 @@ graph TD
 
     subgraph Physical IoT Layer
         H[firmware/esp32-smartlock]
-        I[20-Sig Anti-Replay + 5s Solenoid Pulse]
+        I[20-Sig Anti-Replay + 5s Solenoid Pulse + Battery Fail-Safe]
         H --> I
     end
 
@@ -125,10 +129,10 @@ somos-access-protocol/
 ---
 
 ## 👥 Team & Leadership
-* **Samara Medino — Founder, Product & Vision:** Psychologist, systemic therapist, organizational/administrative manager, and neurodivergent autistic and  (AuDHD) entrepreneur raised in a family of visionary business builders—connecting human behavior, neuro-inclusive accessibility, and real-world hospitality/wellness operations.
+* **Samara Medino — Founder, Product & Vision:** Psychologist, systemic therapist, organizational/administrative manager, and neurodivergent (AuDHD) entrepreneur raised in a family of visionary business builders—connecting human behavior, neuro-inclusive accessibility, and real-world hospitality/wellness operations.
 * **Diego Catharin — Software Engineer (On-Chain & Full-Stack):** Architecting the Rust/Anchor smart contracts (`programs/somos-access`), PDAs, IDL integration, and on-chain logic.
 * **José Michael — Mechatronics Engineer (IoT & Hardware):** Developing the `esp32-smartlock` firmware, solenoid/relay actuation, and hardware-to-blockchain relay pipeline.
 * **Talvanes Kauã dos Santos — Cybersecurity:** Hardening the DePIN bridge with zero-HTTP unlock architecture, 10-second MQTT TTL, and 20-signature circular Anti-Replay protection.
 
-## 🌱 Real-World Pilot: SOMOS Milagres
-Built to power the **SOMOS Milagres** ecosystem in Alagoas, Brazil—connecting people, spaces, and possibilities across hospitality, integrative health, and cultural experiences.
+## 🌱 Real-World Blueprint: The SOMOS Milagres Project
+**SOMOS Milagres** is our upcoming real-world architectural and hospitality project planned for a **1,200m² plot in Praia do Toque (São Miguel dos Milagres, Alagoas, Brazil)**. Designed as the flagship testbed for the SOMOS Access Protocol, the project will combine neuro-inclusive short-stay bungalows, integrative wellness spaces, and Solana-powered RWA fractional ownership.
