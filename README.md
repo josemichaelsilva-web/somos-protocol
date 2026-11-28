@@ -1,6 +1,4 @@
-# SOMOS Access Protocol 🔐☀️
-
-> **Technology to connect people, spaces, and possibilities — unlocking real-world spaces through Solana credentials and ESP32 smart locks, executing instant on-chain revenue splits for wellness, hospitality, and real-world assets (RWA).**
+SOMOS Access Protocol connects on-chain access credentials to physical smart locks through Solana and IoT infrastructure, exploring programmable access and payment flows for hospitality and wellness.
 
 [![Solana Devnet](https://shields.io)](https://solscan.io) [![Stack](https://shields.io)](#)
 
@@ -19,15 +17,7 @@ Through a single on-chain transaction (`unlock_and_split`), our Anchor smart con
 
 ---
 
-## ⚡ Why Solana vs. Web2?
-
-| Feature | Traditional Web2 Access Control | SOMOS Access Protocol (Solana) |
-|---|---|---|
-| **Access & Autonomy** | Rigid front desks, manual check-ins, and centralized servers prone to downtime. | **Frictionless & Accessible:** Sub-second wallet verification unlocks doors autonomously—removing sensory and bureaucratic barriers. |
-| **Security & Resilience** | Vulnerable centralized HTTP endpoints and static access codes. | **Zero HTTP Unlock Routes:** Direct on-chain `ProofOfPresenceEvent` listener + MQTT with 10s TTL, 20-signature Anti-Replay buffer, and hardware battery fail-safe on ESP32. |
-| **Revenue & RWA Splits** | Slow bank settlements (D+15 to D+30) and opaque hotel pool accounting. | **Atomic Revenue Splits:** Instant, auditable on-chain distribution to property hosts, therapists, and fractional RWA shareholders inside the exact unlock transaction. |
-| **Cost per Interaction** | High SaaS licensing fees + credit card/OTA intermediary cuts (15%–30%). | **Near-Zero Fees:** Solana transactions cost ~$0.00025, making micro-access (day passes, wellness rooms) economically viable. |
-| **Interoperability** | Locked inside proprietary hotel/venue software silos. | **Composable Passes:** Transferable/verifiable on-chain credentials (`mint_pass`, `transfer_pass`) compatible with Solana Mobile Wallet Adapter. |
+Why Solana? Because access authorization and payment logic can be executed on-chain within a single transaction. Our program validates the access conditions, executes the programmed payment logic, and emits an authorization event. Our relay then bridges that event to the physical infrastructure, connecting blockchain execution to real-world access.
 
 ---
 
