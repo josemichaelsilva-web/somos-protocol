@@ -21,6 +21,10 @@ export const supabase: SupabaseClient | null =
     ? createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY)
     : null;
 
+// Mantém sincronizado o último Space/Pass criado nesta sessão para o botão UNLOCK
+let activeSpaceId: string | null = null;
+let activePassId: string | null = null;
+
 export interface SplitConfig {
   providerBps: number;
   ownerBps: number;
@@ -176,6 +180,7 @@ export async function createSpaceOnChain(params: {
   if (USE_MOCK) {
     await new Promise((resolve) => setTimeout(resolve, 600));
     const txSig = generateMockSig();
+    activeSpaceId = spaceId;
     return { txSig, solscanUrl: getSolscanUrl(txSig), spacePda: 'MockSpacePda11111111111111111' };
   }
 
@@ -219,6 +224,7 @@ export async function createSpaceOnChain(params: {
   });
 
   const txSig = await sendAndConfirmInstruction(connection, wallet, ix);
+  activeSpaceId = spaceId;
 
   return {
     txSig,
@@ -281,6 +287,8 @@ export async function mintPassOnChain(params: {
   });
 
   const txSig = await sendAndConfirmInstruction(connection, wallet, ix);
+  activeSpaceId = spaceId;
+  activePassId = passId;
 
   return {
     txSig,
@@ -320,6 +328,9 @@ export async function unlockAndSplitOnChain(params: {
     split,
   } = params;
 
+  const effectiveSpaceId = activeSpaceId || spaceId;
+  const effectivePassId = activePassId || passId;
+
   const holderStr = wallet?.publicKey.toBase58() || '7xK9mP4vQ2nR8sT1wY5zB3cF6hJ9kL2mN4pQ8rS3fA2';
   const providerAmount = Number(((amountSol * split.providerBps) / 10000).toFixed(4));
   const ownerAmount = Number(((amountSol * split.ownerBps) / 10000).toFixed(4));
@@ -353,8 +364,8 @@ export async function unlockAndSplitOnChain(params: {
   }
 
   const resolvedOwner = ownerPubkey || wallet.publicKey;
-  const resolvedSpacePda = spacePda || deriveSpacePda(resolvedOwner, spaceId);
-  const resolvedPassPda = passPda || derivePassPda(resolvedSpacePda, passId);
+  const resolvedSpacePda = spacePda || deriveSpacePda(resolvedOwner, effectiveSpaceId);
+  const resolvedPassPda = passPda || derivePassPda(resolvedSpacePda, effectivePassId);
   const resolvedProvider = providerPubkey || wallet.publicKey;
   const resolvedTreasury = treasuryPubkey || wallet.publicKey;
 
