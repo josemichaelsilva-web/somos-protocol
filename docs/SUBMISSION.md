@@ -1,79 +1,39 @@
-# 🚀 Hackathon & Accelerator Submission — SOMOS Access Protocol
-
-## 📌 Project Title
-
 SOMOS Access Protocol
-
----
-
-## 📝 Short Description (Tagline / Elevator Pitch)
-
-SOMOS Access Protocol unlocks real-world spaces through Solana credentials and ESP32 smart locks, executing instant on-chain revenue splits for wellness and hospitality.
-
----
-
-## 📖 Long Description (Full Overview)
-
-### The Vision & Problem
-
-**SOMOS** is technology built to connect people, spaces, and possibilities—facilitating access, strengthening human connection, and supporting healthier, freer, and more conscious ways of living, caring, and learning.
-
-Today, physical access and financial settlement in hospitality and wellness are broken. Guests—especially neurodivergent individuals and travelers seeking seamless autonomy—face sensory overload, rigid check-in lines, and manual front-desk friction. Meanwhile, property owners, therapists, and local practitioners lose 15%–30% to intermediaries and wait weeks for payouts.
-
-### Our Solution
-
-**SOMOS Access Protocol** bridges physical infrastructure (DePIN) with high-speed Solana smart contracts and hardened IoT security.
-
-Using a Solana wallet as an autonomous key, users execute a single `unlock_and_split` instruction that:
-
-1. **Validates On-Chain Credentials (`programs/somos-access`):** Verifies space ownership and access passes (`create_space`, `mint_pass`, `transfer_pass`) via Anchor PDAs.
-
-2. **Executes Atomic Revenue Splits:** Distributes funds instantly on-chain across property hosts, wellness practitioners, and operators.
-
-3. **Triggers Hardened DePIN Hardware (`relay-worker` + `esp32-smartlock`):** Emits a `ProofOfPresenceEvent` listened to directly via Solana `onLogs` (zero HTTP unlock endpoints), updating a live **Digital Twin** via WebSocket and triggering an **ESP32 solenoid lock** for 5 seconds via MQTT (protected by a 10-second TTL and a 20-signature circular Anti-Replay buffer).
-
-### Real-World Pilot: SOMOS Milagres
-
-SOMOS Access Protocol is being developed for a planned real-world pilot at **SOMOS Milagres**, in Alagoas, Brazil.
-
-The pilot is intended to explore the integration of digital access, hospitality, and local wellness services in a real-world environment.
-
-It will serve as an initial testing and validation phase, helping us evaluate the solution, identify opportunities for improvement, and establish a foundation for potential expansion to other venues and communities.
-
-### 👩‍💼 Founder Story & Accelerator Readiness (Solo Submission)
-
-**SOMOS Access Protocol** is founded, led, and submitted solo by **Samara Medino**—a postgraduate student, psychologist, systemic therapist, organizational/administrative manager, and autistic & ADHD (AuDHD) female entrepreneur raised in a family of visionary business builders.
-
-Navigating hotels and public spaces as a neurodivergent person meant experiencing firsthand how rigid check-in bureaucracies and sensory barriers limit human autonomy. Over the years, Samara transformed her neurodivergence—pattern recognition, hyperfocus, and systemic empathy—into her core strategic leadership strength.
-
-With technical collaboration from **José Michael** (Mechatronics Engineering) and **Talvanes Kauã dos Santos** (Cybersecurity) as external non-student contributors, the project combines human-centered organizational governance with full-stack Solana, IoT, and security engineering.
-
-**I am actively applying for the accelerator program** to audit our smart contracts, scale our ESP32 hardware kit, and prepare the planned pilot at **SOMOS Milagres**. My goal is to validate the solution in a real-world environment and, subject to further development and deployment readiness, onboard our first venue and practitioners on Solana Mainnet.
-
----
-
-## 🛠️ Tech Stack
-
-- **Blockchain & Smart Contracts:** Solana (Devnet), Rust, Anchor Framework, `@solana/web3.js`
-- **Frontend & Digital Twin:** React, Vite, Tailwind CSS, PWA, Solana Mobile Wallet Adapter (MWA), Vercel
-- **DePIN Bridge & Cybersecurity:** Node.js, TypeScript, Solana `onLogs` Listener, WebSockets, MQTT (10s TTL), 20-Signature Circular Anti-Replay Buffer
-- **Hardware / IoT:** ESP32 Microcontroller, C++ Firmware, Relay & Solenoid Smart Lock
-
----
-
-## 🏆 Prize Tracks (Bounties)
-
-- [x] **Main Track / Overall Prize**
-- [x] **Solana Mobile Track** (Mobile-first PWA with Solana Mobile Wallet Adapter for frictionless physical unlocking)
-
----
-
-## ✅ Final Submission Checklist (Sprint 4 — Sun 29/11, 11:00 AM)
-
-- [ ] `.gitignore` verified (no `.env`, `node_modules/`, `target/`, `config.h`, or `*.json` keypairs exposed)
-- [ ] `README.md` updated with final `[INSERT_DEVNET_PROGRAM_ID]` and `[INSERT_SOLSCAN_TX_LINKS]`
-- [ ] Public GitHub repository link added to submission form
-- [ ] 3-minute Demo & Pitch Video uploaded (unlisted YouTube / Loom / MP4) showing wallet unlock + Digital Twin + ESP32 solenoid actuation + Solscan proof
-- [ ] Selected Bounties checked: **Overall**, **Solana Mobile** *(+ any additional sponsor track confirmed on platform)*
-- [ ] Accelerator / Incubation interest marked **"Yes"** on the submission form
-- [ ] Solo submission confirmed under **Samara Medino's** verified student account (with external technical collaborators credited in GitHub)
+SHORT DESCRIPTION (TAGLINE / ELEVATOR PITCH)
+SOMOS Access Protocol unlocks real-world spaces through Solana on-chain credentials and ESP32 smart locks, executing instant 70/25/5% atomic revenue splits for wellness and hospitality.
+LIVE LINKS & ON-CHAIN VERIFICATION (SOLANA DEVNET)
+Live dApp (Production PWA): https://somos-protocol.vercel.app
+Solana Devnet Program ID: (coloque aqui o link do deploy)
+Verified unlock_and_split Transaction (Solscan Devnet): https://solscan.io/tx/V49Ah8Cd7kqfk7SzjfEkugwL7YJnxqSHf6h6k7Ck7x1BxsGtERnQ33LAo9hkbpaac2uHiHLKM9gjDL25qb6Eucr?cluster=devnet
+GitHub Repository: https://github.com/josemichaelsilva-web/somos-protocol
+LONG DESCRIPTION (FULL OVERVIEW)
+The Vision & Problem
+SOMOS is built to connect people, spaces, and possibilities—removing operational friction so physical environments support healthier, freer, and more autonomous ways of living and caring.
+Today, physical access and financial settlement in hospitality and wellness are broken on both sides:
+Marcador For Guests & Patients: Rigid front-desk check-ins, manual keys, and waiting lines create unnecessary friction—and become an acute sensory and accessibility barrier for neurodivergent individuals seeking autonomy.
+Marcador For Hosts & Practitioners: Property owners, therapists, and local wellness providers lose 15%–30% to intermediaries and wait days or weeks for payouts and manual reconciliation.
+Our Solution (On-Chain First DePIN)
+SOMOS Access Protocol bridges physical infrastructure (DePIN) with high-speed Solana smart contracts and hardened IoT security—with zero critical authorization or financial logic in Web2 backends.
+Using a Solana wallet as an autonomous key, a user executes a single unlock_and_split transaction on-chain that:
+1. Validates On-Chain Credentials (programs/somos-access): Verifies space configuration (SpaceConfig PDA), pass ownership (AccessPass PDA), single-use state (is_used), and access time windows directly against the Solana Clock Sysvar (create_space, mint_pass, transfer_pass, unlock_and_split).
+2. Executes Instant Atomic Splits (10,000 bps): Distributes payment in the same transaction across the practitioner (70%), space owner (25%), and protocol treasury (5%) via CPI—eliminating escrow delays and accounting friction.
+3. Triggers Hardened DePIN Hardware (relay-worker + esp32-smartlock): Emits an immutable ProofOfPresenceEvent monitored directly via Solana RPC onLogs (zero HTTP unlock endpoints), updating a live Hardware Digital Twin (ESP32-MILAGRES-01) and dispatching MQTT commands to an ESP32 relay/solenoid smart lock (5-second pulse, protected by a 10-second TTL and a 20-signature circular Anti-Replay RAM buffer).
+Real-World Pilot: SOMOS Milagres
+SOMOS Access Protocol is being built for a planned real-world pilot at SOMOS Milagres (Alagoas, Brazil), integrating autonomous room access with local wellness and hospitality services.
+Rather than starting as an abstract protocol, SOMOS Milagres serves as our Design Partner #1—allowing us to validate end-to-end UX, ESP32 hardware reliability, and on-chain split settlement in a live physical venue before scaling to partner clinics, coworking spaces, and boutique hospitality operators.
+Founder Story & Accelerator Readiness (Solo Submission)
+I am Samara Medino, solo founder and submitter of SOMOS Access Protocol—a postgraduate student, psychologist, systemic therapist, organizational manager, and autistic & ADHD (AuDHD) entrepreneur raised in a family of business builders.
+Navigating hotels, clinics, and public spaces as a neurodivergent person meant experiencing firsthand how rigid check-in bureaucracies and sensory barriers strip away human autonomy. Over the years, I turned my neurodivergence—pattern recognition, hyperfocus, and systemic empathy—into my core leadership advantage.
+With technical collaboration from external non-student contributors José Michael (Mechatronics Engineering) and Talvanes Kauã dos Santos (Cybersecurity), SOMOS combines human-centered governance with production-grade Solana, IoT, and security engineering.
+I am actively applying for the accelerator program to:
+1. Complete a security audit of the somos-access Rust/Anchor smart contract.
+2. Industrialize and field-test the ESP32 smart lock hardware kit.
+3. Launch our first live pilot at SOMOS Milagres and onboard our initial cohort of venues and practitioners onto Solana Mainnet.
+TECH STACK
+Marcador Blockchain & Smart Contracts: Solana (Devnet), Rust, Anchor Framework (PDAs, CPI, Clock Sysvar), pure @solana/web3.js client with manual Borsh serialization
+Marcador Frontend & Digital Twin: React, Vite, TypeScript, Tailwind CSS, Mobile-First PWA, @solana/wallet-adapter-react (Phantom / Solflare), Vercel
+Marcador DePIN Bridge & Cybersecurity: Node.js, TypeScript, Stateless Solana onLogs Listener, WebSockets, MQTT (10s TTL), 20-Signature Circular Anti-Replay Buffer
+Marcador Hardware / IoT: ESP32 Microcontroller, C++ Firmware, Relay & Solenoid Smart Lock, Live Hardware Digital Twin
+PRIZE TRACKS (BOUNTIES)
+Marcador Main Track / Overall Prize
+Marcador Solana Mobile Track (Mobile-first PWA designed for frictionless smartphone-to-door unlocking via Solana wallets)
