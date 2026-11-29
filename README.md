@@ -3,7 +3,7 @@ SOMOS Access Protocol connects on-chain access credentials to physical smart loc
 [![Solana Devnet](https://shields.io)](https://solscan.io) [![Stack](https://shields.io)](#)
 
 
-**🌐 Live PWA & Digital Twin:** `[INSERT_VERCEL_LINK]` | **🎥 3-Min Demo & Pitch:** `[INSERT_VIDEO_LINK]`
+**🌐 Live PWA & Digital Twin:** `[https://somos-protocol-khaki.vercel.app/]` | **🎥 3-Min Demo & Pitch:** `[]`
 
 ---
 
