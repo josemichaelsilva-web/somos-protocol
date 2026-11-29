@@ -1,51 +1,33 @@
-# 🎤 Pitch Script — SOMOS Access Protocol (180 Seconds)
+# 🎤 Pitch Script — SOMOS Access Protocol
 
-**Target Duration:** 3:00 (180 seconds)  
-**Language:** Spoken in Portuguese (PT-BR) with English Subtitles  
-**Tone:** Authentic, clear, human-centered, technically sharp.
+Imagine arriving at a hotel after a long trip and entering your space with a single tap. No lines. No waiting on a front desk. Without losing your autonomy.
 
----
+It was from that lived experience—also as a neurodivergent founder—that **SOMOS Access Protocol** was born.
 
-### [0:00 – 0:30] The Pain (30s)
+Today, physical access and payments in hospitality are still slow, fragmented, and dependent on intermediaries. Meanwhile, local hosts and therapists lose time, autonomy, and a significant share of their revenue.
 
-"As a neurodivergent founder, arriving at a hotel or wellness space after a long trip used to mean exhausting check-in bureaucracies, high sensory load, and locked doors waiting on manual front desks. True accessibility and autonomy in physical spaces are still missing.
+We are building a new infrastructure to connect people, spaces, and payments.
 
-At the same time, behind the scenes, local hosts and wellness practitioners wait weeks for payouts while losing up to 30% to centralized intermediaries. Physical access and revenue in hospitality and wellness are still inaccessible, slow, and stuck in Web2."
+**SOMOS turns a Solana wallet into a smart physical key.**
 
----
+In practice, the guest connects their wallet, selects their booked space, and taps *Unlock Space*.
 
-### [0:30 – 1:00] The Solution + Why Solana (30s)
+A single transaction on Solana validates access, splits the payment across participants, and records a cryptographic Proof of Presence.
 
-"Meet **SOMOS Access Protocol**—technology to connect people, spaces, and possibilities. It’s a DePIN protocol that unlocks real-world spaces using Solana credentials and ESP32 smart locks, while executing instant on-chain revenue splits.
+Our protocol bridges that on-chain confirmation to the smart lock via IoT: the command is signed, protected against replay attacks, and sent to the ESP32. The door unlocks. The payment settles.
 
-Why Solana? Because unlocking a physical door cannot wait minutes or cost dollars in gas fees. With Solana’s sub-second finality, a single transaction verifies the guest's pass, splits the payment instantly between host, practitioner, and operator, and emits a cryptographic Proof-of-Presence event—with zero centralized HTTP backdoors."
+All of this in a seamless experience for the user—and complete transparency for those who receive.
 
----
+And we are not just thinking about opening doors.
 
-### [1:00 – 2:20] Live Demo Walkthrough (80s)
+We are building an infrastructure that can connect hospitality, therapies, experiences, and local services, with programmable payments and autonomous access.
 
-"Let’s see it working end-to-end.
+Our next step is to validate this technology at **SOMOS Milagres**, in Alagoas, Brazil, connecting hospitality and integrative health in a real-world pilot.
 
-Here in our React PWA, designed for **Solana Mobile Wallet Adapter**, a user connects their wallet with zero crypto jargon blocking the experience and selects their booked space at SOMOS.
+I’m Samara, founder of SOMOS. Together with José Michael and Talvanes Kauã, we are combining business vision, engineering, IoT, and cybersecurity to turn this idea into real infrastructure.
 
-*[Action: Tap 'Unlock Space' and approve wallet signature]*
+**SOMOS Access Protocol: fewer barriers to accessing spaces, more autonomy for those who live and build.**
 
-As soon as `unlock_and_split` is confirmed on Solana Devnet, our Anchor program executes the atomic revenue split and emits a `ProofOfPresenceEvent`.
+Because the future of Web3 isn’t just on the screen.
 
-Our Node relay worker listens directly to Solana logs—updating our live **Digital Twin** via WebSocket and sending a signed MQTT command with a 10-second TTL to our **ESP32 microcontroller**.
-
-*[Action: Show Digital Twin + ESP32 Relay/Solenoid actuating for 5s + Solscan proof]*
-
-Protected by a 20-signature Anti-Replay buffer, the physical lock actuates for 5 seconds in real time—and on Solscan, the revenue split is already settled."
-
----
-
-### [2:20 – 3:00] Real-World Pilot (SOMOS Milagres) & Solo Leadership (40s)
-
-"This is more than a hackathon prototype. **SOMOS Access Protocol** is being developed for a planned pilot at **SOMOS Milagres**, an ecosystem in Alagoas, Brazil, connecting hospitality, integrative health, and conscious living.
-
-The pilot will allow us to explore and validate the solution in a real-world environment, creating a foundation for future improvements and potential expansion to other spaces and communities.
-
-As the solo founder and submitter, I combine female strategic leadership in psychology, systemic therapy, and organizational management with technical collaboration from José Michael in mechatronics engineering, Solana, and IoT, and Talvanes Kauã dos Santos in cybersecurity.
-
-This is **SOMOS Access Protocol**—a vision of the future that begins with an idea, grows stronger through connections, and becomes real when the right people come together to build it. Thank you."
+It’s in the real world.
